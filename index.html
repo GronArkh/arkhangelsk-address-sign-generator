@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" type="image/svg+xml" href="/address/favicon/favicon.svg">
+    <link rel="icon" type="image/png" href="/address/favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="/address/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/address/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/address/favicon/site.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="QR codes">
+
+    <title>Адресные таблички в Архангельске</title>
+   <meta name="description" content="Лучший бесплатный генератор QR-кодов, созданный для дизайнеров и маркетологов. Создавайте чистые векторные QR-коды (SVG), идеально совместимые с Adobe Illustrator, CorelDRAW, Figma, а также скачивайте в высоком разрешении PNG. Добавляйте логотип, настраивайте дизайн, цвет, скругление точек и форму. Идеальный инструмент для создания профессиональных QR-кодов для печати и веба.">
+    <meta name="keywords" content="генератор qr-кодов, создать qr-код, векторный qr-код, qr-код svg, qr-код в векторе, qr-код для дизайнера, qr-код для печати, qr-код для иллюстратора, qr-код для adobe illustrator, qr-код для корела, qr-код для coreldraw, qr-код для фигмы, qr-код для figma, qr-код png, qr-код с прозрачным фоном, qr код высокое разрешение, чистый qr-код, профессиональный qr-код, лучший генератор qr-кодов, бесплатный генератор qr-кодов, qr-код с логотипом, кастомный qr-код, qr-код для телеграм, qr-код для вк, qr-код для whatsapp, куар код, создать куар код, qr code generator for designers, vector qr code, qr code svg, красивый qr, сокращение ссылок">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/address/style.min.css">
+</head>
+<body>
+<div class="header-container">
+  <div class="header-content">
+    <img src="/address/images/logoplates.svg" 
+         alt="Логотип" 
+         class="header-logo"> 
+    <div class="header-text">
+      <h1 class="header-title">Генератор адресных табличек</h1>
+      <h2 class="header-subtitle">По дизайн-коду Архангельска</h2>
+    </div>
+  </div>
+</div>
+
+    <div class="preloader">
+    <div class="preloader__inner">
+        <div class="preloader__spinner"></div>
+        <div class="preloader__text">Загрузка...</div>
+    </div>
+</div>
+    <div class="main-container">
+        <div class="container">
+            <div class="controls">
+                <h2>Название улицы:</h2>
+                <input type="text" id="text-edit" placeholder="Полное название улицы" maxlength="40">
+                
+                <h2>Тип улицы:</h2>
+<input type="text" id="type-edit" placeholder="Улица, проспект, площадь и тд." maxlength="20" oninput="processTypeInput(this)">
+                
+                <h2>Номер дома:</h2>
+                <input type="text" id="number-edit" placeholder="Номер дома" maxlength="4">
+                <h2>Корпус/строение:</h2>
+<input type="text" id="building-edit" placeholder="Корпус, строение и тп." maxlength="10">
+<h2>Крайние дома квартала:</h2>
+<div class="side-numbers-container">
+    <div>
+        <input type="text" id="left-number-edit" placeholder="№ первого дома в квартале" maxlength="4">
+    </div>
+    <div>
+        <input type="text" id="right-number-edit" placeholder="№ последнего дома в квартале" maxlength="4">
+    </div>
+</div>
+                
+                <h2>Размер таблички:</h2>
+                <div class="scaler-buttons">
+                    <div class="scaler-btn active" data-scaler="1">45х47 см</div>
+                    <div class="scaler-btn" data-scaler="1.5555">70х73 см</div>
+                    <div class="scaler-btn" data-scaler="2">90х94 см</div>
+                </div>
+                
+                <button id="download-btn">Скачать SVG</button>
+            </div>
+            
+            <div class="canvas-wrapper">
+                <div id="canvas-container">
+                    <canvas id="c"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="size-guide-container">
+  <h2 class="size-guide-title">Какого размера табличку выбрать?</h2>
+  <p class="size-guide-text">
+    Все общественные пространства города разделены на категории:
+  </p>
+    <ul class="size-guide-list">
+    <li class="category-1">
+      <span class="category-title">Категория 1</span>
+      <span class="category-description">Городские пространства с ценной исторической застройкой или их части, попадающие в зоны визуального влияния объектов культурного наследия. <b>Размер таблички 45х47 см.</b></span>
+    </li>
+    <li class="category-2">
+      <span class="category-title">Категория 2</span>
+      <span class="category-description">Все пространства города, которые не попадают в 1-ю и 3-ю категории, в том числе внутриквартальные проезды и внутридворовые территории. <b>Размер таблички 70х73 см.</b></span>
+    </li>
+    <li class="category-3">
+      <span class="category-title">Категория 3</span>
+      <span class="category-description">Городские пространства с интенсивным транспортным и неинтенсивным пешеходным потоком или отсутствием пешеходов. <b>Размер таблички 90х94 см.</b></span>
+    </li>
+  </ul>
+<div class="image-wrapper">
+  <img src="/address/images/arkhangelsk-map.jpg" 
+       alt="Карта городских категорий" 
+       class="size-guide-image clickable-image">
+</div>
+<h2 class="size-guide-title">Общие правила размещения:</h2>
+  <p class="size-guide-text">
+— адресные таблички должны размещаться на хорошо просматриваемых со стороны проезжей и пешеходной части участках фасада, не загороженных деревьями, дорожными и фонарными столбами, рекламно-информационными конструкциями, временными постройками;
+  </p>
+    <p class="size-guide-text">
+— таблички на зданиях одной улицы следует размещать на одном уровне;
+</p>
+    <p class="size-guide-text">
+— при длине фасада строения 100 м и более таблички размещаются на противоположных сторонах;
+</p>
+    <p class="size-guide-text">
+— табличка с наименованием улицы устанавливается под табличкой с номером дома и центрируется по вертикальной оси.
+</p>
+ <h2 class="size-guide-title">Расположение табличек на фасаде:</h2>
+  
+  <div class="placement-rules">
+    <div class="placement-column category-1-column">
+      <h3 class="placement-category-title">Категория 1</h3>
+      <ul class="placement-rules-list">
+        <li>— на высоте не менее 2,5 м и не более 3,5 м от уровня земли;</li>
+        <li>— по горизонтали на главном фасаде дома на расстоянии не менее 320 мм от угла здания;</li>
+        <li>— если простенок более 2,5 м в длину, таблички следует располагать на расстоянии 1 м от угла здания;</li>
+        <li>— рядом с аркой на расстоянии не менее 500 мм от проема.</li>
+      </ul>
+    </div>
+    
+    <div class="placement-column category-2-column">
+      <h3 class="placement-category-title">Категория 2</h3>
+      <ul class="placement-rules-list">
+        <li>— по горизонтали на главном фасаде дома на расстоянии не менее 800 мм от угла;</li>
+        <li>— по горизонтали на главном фасаде дома на расстоянии не менее 320 мм от угла для зданий индивидуальной жилой застройки;</li>
+        <li>— на высоте не менее 3,5 м и не более 4,5 м от уровня земли;</li>
+        <li>— если простенок менее 2,5 м в длину, таблички следует располагать по центру между 1-м и 2-м этажами на расстоянии 800 мм от угла здания;</li>
+        <li>— если простенок менее 1 м в длину, таблички следует располагать по центру между 1-м и 2-м этажами на расстоянии 320 мм от угла здания.</li>
+      </ul>
+    </div>
+    
+    <div class="placement-column category-3-column">
+      <h3 class="placement-category-title">Категория 3</h3>
+      <ul class="placement-rules-list">
+        <li>— на высоте не менее 3,5 м и не более 5 м от уровня земли;</li>
+        <li>— если невозможно расположить таблички на высоте 3,5-5 м, необходимо разместить таблички на отметке середины простенка между 1-м и 2-м этажами;</li>
+        <li>— по горизонтали на главном фасаде дома на расстоянии не менее 1 м;</li>
+        <li>— по горизонтали на главном фасаде дома на расстоянии не менее 80 мм для зданий индивидуальной жилой застройки и зданиях расположенных на однополосной дороге;</li>
+        <li>— если простенок менее 2,5 м в длину, таблички следует располагать по центру между 1-м и 2-м этажами на расстоянии 800 мм от угла здания.</li>
+      </ul>
+    </div>
+  </div>
+    <h2 class="size-guide-title">Как правильно вписать крайние дома в квартале?</h2>
+  
+  <div class="placement-rules">
+    <div class="placement-column">
+      <h3 class="placement-category-title">Обычное расположение</h3>
+      <p class="placement-description">Стрелка под названием улицы указывает номера крайних домов квартала слева и справа.</p>
+      <div class="image-wrapper">
+      <img src="/address/images/svg111_1-01.svg" alt="Обычное расположение" class="placement-image">
+    </div>
+    </div>
+    
+    <div class="placement-column">
+      <h3 class="placement-category-title">Ваш дом крайний в квартале</h3>
+      <p class="placement-description">В случае, если дом является крайним в квартале, его номер дублируется ниже возле стрелки.</p>
+      <div class="image-wrapper">
+      <img src="/address/images/svg222-01.svg" alt="Крайний дом в квартале" class="placement-image">
+    </div>
+    </div>
+    
+    <div class="placement-column">
+      <h3 class="placement-category-title">Ваш дом внутри квартала</h3>
+      <p class="placement-description">В случае, если дома расположены внутри квартала вне видимости с улиц, крайние дома так же указываются.</p>
+      <div class="image-wrapper">
+      <img src="/address/images/svg333-01.svg" alt="Дома внутри квартала" class="placement-image">
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <span class="developed-by">Разработал</span>
+      <a href="https://kolesovgena.ru/" class="author-name">Геннадий Колесов</a>
+    </div>
+    <div class="footer-center">
+      <img src="/address/images/with.svg" 
+           class="x-icon">
+    </div>
+    <div class="footer-right">
+      <img src="/address/images/dep_grad-01.svg" 
+           alt="Логотип Архангельска" class="city-logo">
+    </div>
+  </div>
+</footer>
+<div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+    <div id="caption"></div>
+  </div>
+
+  <script src="jquery-2.1.0.min.js" defer></script>
+<script src="fabricjs.js" defer></script>
+<script src="opentype.js"></script> 
+<script src="fabric.CurvesText.min.js" defer></script>
+<script src="main.min.js" defer></script>
+  </body>
+  </html>

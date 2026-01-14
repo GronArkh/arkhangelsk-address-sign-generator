@@ -1,0 +1,710 @@
+.site-footer {
+  padding: 25px 0;
+  margin-top: 0px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-left {
+  flex: 1;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.developed-by {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
+  color: #777;
+}
+
+.author-name {
+  font-family: 'Open Sans', sans-serif;
+  color: #444 !important;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.3s;
+  line-height: 1.15;
+}
+
+.author-name:hover {
+  color: #0066cc !important;
+}
+
+.footer-center {
+  flex: 0 0 auto;
+  padding: 0 50px;
+  margin-top: 5px;
+}
+
+.x-icon {
+height: 22px;
+  width: auto;
+margin-top: 7px;
+}
+
+.footer-right {
+  flex: 1;
+}
+
+.city-logo {
+  height: 60px;
+  width: auto;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+.city-logo:hover {
+  opacity: 1;
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center; /* Центрируем на мобильных */
+    gap: 5px;
+  }
+  
+  .footer-left,
+  .footer-right {
+    text-align: center;
+    width: 100%;
+  }
+  
+  .footer-center {
+    padding: 10px 0;
+    margin-top: 0;
+  }
+  
+  .x-icon {
+    font-size: 28px;
+  }
+  
+  .developed-by {
+    font-size: 16px;
+  }
+  
+  .author-name {
+    font-size: 20px;
+  }
+  
+  .city-logo {
+    height: 50px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+    
+    
+    .image-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.image-wrapper::after {
+content: '';
+display: block;
+width: clamp(24px, 4vw, 30px);
+height: clamp(24px, 4vw, 30px);
+background-image: url(/address/images/resize.svg);
+background-size: contain;
+background-repeat: no-repeat;
+background-position: top left;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  opacity: 0.5;
+  z-index: 2;
+  pointer-events: none;
+}
+.modal-content.size-guide {
+  max-width: 95%;
+  max-height: 80vh;
+}
+    .size-guide-image {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.placement-image {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.placement-image:hover {
+  transform: scale(1.01);
+}
+.size-guide-image:hover {
+  transform: scale(1.01);
+}
+    /* Стили для модального окна */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 80vh; /* Ограничиваем высоту 80% от высоты экрана */
+  object-fit: contain;
+  animation-name: zoom;
+  animation-duration: 0.3s;
+}
+
+@keyframes zoom {
+  from {transform: scale(0.1)}
+  to {transform: scale(1)}
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 800px;
+  text-align: center;
+  color: #ccc;
+  padding: 10px 0;
+  font-family: 'Open Sans', sans-serif;
+}
+
+@media only screen and (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+  }
+  
+  .close {
+    top: 5px;
+    right: 15px;
+    font-size: 30px;
+  }
+}
+    
+    .placement-description {
+  font-family: 'Open Sans', sans-serif;
+  font-size: clamp(14px, 4vw, 16px);
+  color: #555;
+  margin: 0 0 15px 0;
+  line-height: 1.5;
+}
+
+.placement-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 15px 0 0 0;
+}
+
+@media (max-width: 768px) {
+  .placement-column {
+    margin-bottom: 30px;
+  }
+  
+  .placement-image {
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+    
+    .placement-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.placement-column {
+  flex: 1;
+  min-width: 300px;
+  background: #ffffff85;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.placement-category-title {
+  font-family: 'Open Sans Bold', sans-serif;
+  font-size: clamp(16px, 4vw, 20px);
+  color: #333;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid;
+}
+
+.category-1-column .placement-category-title {
+  border-bottom-color: #ffbb06;
+}
+
+.category-2-column .placement-category-title {
+  border-bottom-color: #5ca2af;
+}
+
+.category-3-column .placement-category-title {
+  border-bottom-color: #da6049;
+}
+
+.placement-intro {
+  font-family: 'Open Sans', sans-serif;
+  font-size: clamp(14px, 4vw, 16px);
+  color: #555;
+  margin: 0 0 10px 0;
+}
+
+.placement-rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  padding: 0px !important;
+}
+
+.placement-rules-list li {
+  position: relative;
+  padding-left: 5px;
+  margin-bottom: 10px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: clamp(14px, 4vw, 16px);
+  line-height: 1.5;
+  color: #555;
+}
+
+
+    
+    .size-guide-list {
+  list-style: none;
+  padding: 0;
+  padding-left: 0px !important;
+  margin: 0 0 20px 0;
+}
+
+.size-guide-list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 20px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: clamp(14px, 4vw, 16px);
+  line-height: 1.5;
+  color: #555;
+}
+
+.size-guide-list li:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+    width: 20px;
+    height: 20px;
+  border-radius: 50%;
+}
+
+.category-1:before {
+  background-color: #ffbb06;
+}
+
+.category-2:before {
+  background-color: #5ca2af;
+}
+
+.category-3:before {
+  background-color: #da6049;
+}
+
+.category-title {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 3px;
+  font-size: clamp(16px, 5vw, 22px);
+  color: #333;
+}
+
+.category-description {
+  display: block;
+  font-weight: 400;
+}
+    
+   .size-guide-container {
+  width: 100%; /* Занимает всю доступную ширину */
+  max-width: 1200px; /* Совпадает с header-container */
+  margin: 20px auto;
+  padding: 20px clamp(12px, 4vw, 16px); /* Такие же отступы */
+  box-sizing: border-box;
+}
+
+.size-guide-title {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 5vw, 28px);
+  margin: 40px 0 20px 0;
+  color: #333;
+  line-height: 1.3;
+}
+
+.size-guide-text {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, 4vw, 18px);
+  line-height: 1.5;
+  color: #555;
+  margin: 0 0 20px 0;
+}
+
+.size-guide-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 0;
+}
+
+/* Адаптация для очень маленьких экранов */
+@media (max-width: 480px) {
+  .size-guide-container {
+    padding: 15px 12px;
+margin: 40px auto 0px auto;
+  }
+  
+  .size-guide-text {
+    margin-bottom: 15px;
+  }
+}
+    
+    
+@media (max-width: 768px) {
+        .header-container {
+        padding: 0px !important;
+    }
+}
+    
+ .header-container {
+  padding: 0 clamp(12px, 4vw, 16px);
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 20px);
+}
+
+.header-logo {
+  width: clamp(90px, 10vw, 120px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.header-text {
+  text-align: left;
+}
+
+.header-title {
+ font-family: 'Open Sans ExtraBold', sans-serif; /* Применяем кастомный шрифт */
+  font-weight: 800; /* ExtraBold */
+  font-size: clamp(14px, 5.5vw, 38px);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+  letter-spacing: -0.5px; /* Опционально: небольшое сжатие букв */
+  color: #333; /* Чёрный цвет или укажите нужный */
+}
+
+.header-subtitle {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(13px, 4vw, 26px);
+  color: #555;
+  margin: 0;
+  line-height: 1.2;
+}
+    @font-face {
+  font-family: 'Open Sans ExtraBold';
+  src: url('/address/fonts/OpenSans-ExtraBold.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+    @font-face {
+    font-family: 'Open Sans Bold';
+    src: url('/address/fonts/OpenSans-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-family: 'Open Sans Regular', Arial, sans-serif;
+    color: #d3d3d3;
+    opacity: 1; /* Фикс для Firefox */
+    font-size: 14px;
+    letter-spacing: 0.2px;
+    transition: opacity 0.3s ease;
+    text-transform: none;
+}
+
+#text-edit,
+#type-edit,
+#number-edit,
+#building-edit,
+#left-number-edit,
+#right-number-edit,
+input[type="text"],
+textarea {
+    font-family: 'Open Sans Regular', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    letter-spacing: 0.2px;
+}
+h2 {
+    font-family: 'Open Sans Bold', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 8px 0;
+    line-height: 1;
+    letter-spacing: 0.3px;
+}
+@media (max-width: 768px) {
+    h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+        letter-spacing: 0.2px;
+    }
+}
+        .scaler-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .scaler-btn {
+            font-family: 'Open Sans Bold', Arial, sans-serif;
+            color: #333;
+            font-size: 16px;
+            flex: 1;
+            padding: 8px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .scaler-btn.active {
+            font-family: 'Open Sans Bold', Arial, sans-serif;
+            font-size: 16px;
+            background: rgba(75, 75, 255, 0.75);
+            color: white;
+        }
+        body {
+    background: #edeef0;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 40px;
+    overflow-x: hidden;
+}
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .canvas-wrapper {
+            flex: 1;
+            min-width: 300px;
+            max-width: 100%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #canvas-container {
+            background:#ffffff;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            touch-action: pan-y;
+        }
+        #text-edit, #number-edit {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            height: 40px;
+            resize: none;
+            box-sizing: border-box;
+            text-transform: uppercase;
+        }
+      .side-numbers-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.side-numbers-container > div {
+    flex: 1;
+}
+
+#left-number-edit, #right-number-edit {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    height: 40px;
+    resize: none;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+
+        #type-edit {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    height: 40px;
+    resize: none;
+    box-sizing: border-box;
+    text-transform: uppercase;
+}
+#building-edit {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    height: 40px;
+    resize: none;
+    box-sizing: border-box;
+                text-transform: uppercase;
+}
+        #download-btn {
+            font-family: 'Open Sans Bold', Arial, sans-serif;
+            display: block;
+            width: 100%;
+            padding: 14px 15px;
+            background: rgba(75, 75, 255, 0.75);
+            border-radius: 4px;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+        #download-btn:hover {
+            background: rgba(75, 75, 255, 1);
+        }
+        @media (max-width: 768px) {
+            body {
+        padding: 20px; /* Убираем padding на мобильных */
+    }
+            .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .controls, .canvas-wrapper {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+        .lower-canvas {touch-action: pan-y !important;}
+        .upper-canvas {touch-action: pan-y !important;}
+        
+        .preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #edeef0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.preloader__inner {
+    text-align: center;
+}
+
+.preloader__spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(75, 75, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: rgba(75, 75, 255, 0.75);
+    animation: spin 1s ease-in-out infinite;
+    margin: 0 auto 15px;
+}
+
+.preloader__text {
+    font-family: Arial, sans-serif;
+    color: #333;
+    font-size: 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loaded .preloader {
+    opacity: 0;
+    pointer-events: none;
+}
